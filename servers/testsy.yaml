@@ -1,0 +1,20 @@
+entryKey: testsy-remote-template
+name: Testsy MCP (remote template)
+description: |
+  POC template for Testsy's hosted Streamable HTTP MCP. This entry is not deployed.
+  Connections require an approved Testsy workspace and API key or OAuth. Runs use
+  the vendor workspace and can mutate test projects or consume run quota. Confirm
+  data-retention and SaaS approval before connecting it to any real project.
+repoURL: https://testsy.dev/docs/mcp/
+metadata:
+  categories: Developer Tools, Testing
+runtime: remote
+remoteConfig:
+  fixedURL: https://app.testsy.dev/mcp
+config:
+  - key: Authorization
+    name: Testsy bearer API key
+    description: Enter the Testsy API key as a Bearer value through Obot; never store it in this repository.
+    required: true
+    sensitive: true
+    usage: header

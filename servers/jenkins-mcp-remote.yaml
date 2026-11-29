@@ -1,0 +1,27 @@
+entryKey: jenkins-mcp-remote-template
+name: Jenkins MCP plugin (remote endpoint template)
+description: |
+  POC template for the Jenkins MCP plugin. This entry is not deployed and has no
+  Jenkins endpoint configured. Install a reviewed plugin version on the target
+  Jenkins controller first, confirm the required Jenkins version, and supply a
+  least-privilege identity. Start with read-only jobs, build, log, and test-result
+  access; do not expose build/replay/pipeline-write tools by default.
+repoURL: https://github.com/jenkinsci/mcp-server-plugin
+metadata:
+  categories: Developer Tools, CI/CD
+runtime: remote
+remoteConfig:
+  urlTemplate: ${JENKINS_MCP_URL}
+config:
+  - key: JENKINS_MCP_URL
+    name: Jenkins Streamable HTTP MCP URL
+    description: Full HTTPS URL including the MCP plugin endpoint path.
+    required: true
+    sensitive: false
+    usage: env
+  - key: Authorization
+    name: Jenkins Basic authorization header
+    description: Basic base64(username:API-token) for the approved Jenkins identity.
+    required: true
+    sensitive: true
+    usage: header

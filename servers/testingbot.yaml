@@ -1,0 +1,27 @@
+entryKey: testingbot-mcp-template
+name: TestingBot MCP (admin-only POC template)
+description: |
+  POC template for the official TestingBot MCP server. This entry is not deployed.
+  It can start without API keys and authenticate through tb_login, but its tools can
+  create paid browser/device sessions, upload/delete test assets, manage tunnels,
+  and change test metadata. Obtain explicit service/data approval and restrict tools
+  before deployment or use. Do not send production data.
+repoURL: https://github.com/testingbot/mcp-server
+metadata:
+  categories: Developer Tools, Testing
+runtime: npx
+npxConfig:
+  package: '@testingbot/mcp-server@1.4.4'
+config:
+  - key: TESTINGBOT_KEY
+    name: TestingBot API key (optional)
+    description: Optional. The package also supports tb_login; enter credentials only through Obot.
+    required: false
+    sensitive: true
+    usage: env
+  - key: TESTINGBOT_SECRET
+    name: TestingBot API secret (optional)
+    description: Optional. The package also supports tb_login; enter credentials only through Obot.
+    required: false
+    sensitive: true
+    usage: env

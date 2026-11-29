@@ -1,0 +1,65 @@
+entryKey: mcp-atlassian-dc-readonly
+name: MCP Atlassian - Jira and Confluence Data Center (read-only template)
+description: |
+  POC template for Jira and Confluence Server/Data Center. This entry is not deployed.
+  The catalog fixes READ_ONLY_MODE=true; upstream Atlassian permissions remain the
+  authorization boundary. Confirm the exact DC versions, allowed URLs, PAT policy,
+  TLS trust, and Obot transport before creating a server or vMCP.
+repoURL: https://github.com/sooperset/mcp-atlassian
+metadata:
+  categories: Developer Tools, Atlassian
+runtime: uvx
+uvxConfig:
+  package: mcp-atlassian==0.24.8
+toolPreview:
+  - name: jira_search
+    description: Search Jira issues using JQL.
+    params:
+      jql: Jira Query Language expression
+  - name: jira_get_issue
+    description: Read a Jira issue by key.
+    params:
+      issue_key: Jira issue key
+  - name: confluence_search
+    description: Search Confluence content using CQL.
+    params:
+      query: Confluence Query Language expression
+config:
+  - key: JIRA_URL
+    name: Jira Data Center URL
+    description: HTTPS base URL for the approved Jira Data Center instance.
+    required: true
+    sensitive: false
+    usage: env
+  - key: JIRA_PERSONAL_TOKEN
+    name: Jira Personal Access Token
+    description: Supply through Obot configuration only; never commit a value here.
+    required: true
+    sensitive: true
+    usage: env
+  - key: CONFLUENCE_URL
+    name: Confluence Data Center URL
+    description: HTTPS base URL for the approved Confluence Data Center instance.
+    required: false
+    sensitive: false
+    usage: env
+  - key: CONFLUENCE_PERSONAL_TOKEN
+    name: Confluence Personal Access Token
+    description: Supply through Obot configuration only; never commit a value here.
+    required: false
+    sensitive: true
+    usage: env
+  - key: READ_ONLY_MODE
+    name: Read-only mode
+    description: Fixed on for the initial POC template.
+    required: true
+    sensitive: false
+    value: "true"
+    usage: env
+  - key: TOOLSETS
+    name: Core toolsets
+    description: Fixed to the upstream core toolsets for the POC template.
+    required: true
+    sensitive: false
+    value: default
+    usage: env
