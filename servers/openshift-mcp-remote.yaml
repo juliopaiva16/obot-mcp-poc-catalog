@@ -1,0 +1,28 @@
+entryKey: openshift-mcp-remote-template
+name: OpenShift MCP server (remote endpoint template)
+description: |
+  POC template for an independently deployed OpenShift MCP server using Streamable
+  HTTP. This entry is not deployed and has no endpoint or credentials configured.
+  An operator must provide the MCP endpoint, validate its HTTP authentication,
+  and scope the upstream Kubernetes identity with least-privilege RBAC. Read-only
+  mode and tool selection are additional guardrails, not substitutes for RBAC.
+  The server can expose cluster writes and exec; it is not an Argo-specific MCP.
+repoURL: https://github.com/openshift/openshift-mcp-server
+metadata:
+  categories: Developer Tools, Platform
+runtime: remote
+remoteConfig:
+  urlTemplate: ${OPENSHIFT_MCP_URL}
+config:
+  - key: OPENSHIFT_MCP_URL
+    name: OpenShift MCP Streamable HTTP URL
+    description: Full HTTPS URL of the approved MCP server, normally ending in /mcp.
+    required: true
+    sensitive: false
+    usage: env
+  - key: Authorization
+    name: OpenShift MCP authorization header
+    description: Full authorization header value for the approved MCP endpoint; provide through Obot, not Git.
+    required: true
+    sensitive: true
+    usage: header

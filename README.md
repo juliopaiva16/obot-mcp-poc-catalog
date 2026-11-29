@@ -18,6 +18,7 @@ Public, secret-free Git catalog for testing **discovery and configuration templa
 | --- | --- | --- |
 | `mcp-atlassian-dc` | Template, not deployed | Jira/Confluence Data Center; pins `mcp-atlassian` 0.24.8 and fixes `READ_ONLY_MODE=true`. Requires real DC URLs and PATs before use. |
 | `jenkins-mcp-remote` | Endpoint template, not deployed | Requires the Jenkins MCP plugin, its Streamable HTTP URL, and a least-privilege Jenkins identity. No Jenkins host was supplied. |
+| `openshift-mcp-remote` | Endpoint template, not deployed | Requires an independently deployed MCP endpoint, verified authentication, and a least-privilege cluster identity. Kubernetes RBAC is the real boundary. |
 | `testingbot` | Template, not deployed | Pins the vendor package. `tb_login` can work without a pasted key, but device/browser tests can incur cost, use a hosted grid, and have write/tunnel tools. Requires service approval before any deployment or use. |
 | `testsy` | Remote template, not deployed | Uses the vendor's documented endpoint and a blank bearer-token input. Runs use the vendor workspace and can mutate test projects or consume quota. Requires SaaS/data-retention approval. |
 | Context7 | Already in Obot's default catalog | Reuse that entry; do not create a duplicate in this source. |
@@ -26,7 +27,6 @@ Public, secret-free Git catalog for testing **discovery and configuration templa
 
 | Candidate | Why it is not a runnable catalog entry in this POC |
 | --- | --- |
-| OpenShift MCP | Requires an actual cluster and narrowly scoped Kubernetes identity. It exposes powerful cluster operations and is not an Argo-specific connector. |
 | AgileTest MCP | The vendor documents read-only test data, but the MCP endpoint/auth and compatibility with the company's Jira Data Center are not confirmed. |
 | FastQA | Local browser/test-target context; not a shared Obot browser service. A hosted deployment needs a deliberate browser image, target allowlist, and test account. |
 | Wrangl | An API-to-MCP generator, not a Bitbucket DC connector by itself. Needs a curated, version-matched OpenAPI spec and a reviewed GET-only tool set. |
@@ -51,6 +51,7 @@ Public, secret-free Git catalog for testing **discovery and configuration templa
 - [Obot MCP access layers](https://docs.obot.ai/mcp-gateway/access/)
 - [MCP Atlassian](https://github.com/sooperset/mcp-atlassian)
 - [Jenkins MCP plugin](https://plugins.jenkins.io/mcp-server/)
+- [OpenShift MCP server](https://github.com/openshift/openshift-mcp-server)
 - [TestingBot MCP](https://github.com/testingbot/mcp-server)
 - [Testsy MCP documentation](https://testsy.dev/docs/mcp/)
 - [Bitbucket DC REST API](https://developer.atlassian.com/server/bitbucket/rest/v1000/intro/)
